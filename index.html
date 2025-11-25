@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>The Electric Company — Ad Assistant</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>The Electric Company — Ad Assistant</h1>
+    <section class="card">
+      <h2>Ad Template</h2>
+      <textarea id="adText" rows="10"></textarea>
+      <div class="row">
+        <button id="copyBtn">📋 Copy Ad to Clipboard</button>
+        <button id="openNextBtn">➡️ Open Next Group</button>
+        <button id="markPostedBtn">✅ Mark as Posted</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Facebook Groups</h2>
+      <div id="groupsList" class="groups"></div>
+      <p class="muted">Tip: When a group opens, paste the ad (long-press on mobile) and press Post.</p>
+    </section>
+
+    <section class="card small">
+      <h2>Posted Log</h2>
+      <div id="log"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(()=>{});
+    }
+  </script>
+</body>
+</html>
